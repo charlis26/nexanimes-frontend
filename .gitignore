@@ -1,0 +1,32 @@
+# Logs
+logs
+*.log
+
+# Dependências
+node_modules
+
+# Build
+dist
+dist-ssr
+
+# Variáveis de ambiente
+.env
+.env.local
+.env.production
+.env.development
+
+# Arquivos locais
+*.local
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Sistema
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

@@ -1,0 +1,24 @@
+:root {
+
+  /* Cor principal do fundo */
+  --color-bg-primary: #0b1020;
+
+  /* Fundo secundário */
+  --color-bg-secondary: #11162a;
+
+  /* Fundo dos cards */
+  --color-card: #151c33;
+
+  /* Texto principal */
+  --color-text-primary: #f5f7ff;
+
+  /* Texto secundário */
+  --color-text-secondary: #aab3d1;
+
+  /* Cor destaque */
+  --color-accent-primary: #7c3aed;
+
+  /* Cor destaque secundária */
+  --color-accent-secondary: #22d3ee;
+
+}

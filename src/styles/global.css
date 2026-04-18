@@ -1,0 +1,3071 @@
+/* Importa o tema */
+@import "./theme.css";
+
+/* Reset padrão */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Garante altura mínima da aplicação */
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+/* Corpo da página */
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+}
+
+/* Container principal */
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+
+  width: 100%;
+
+  padding: 12px 16px;
+
+  background: var(--color-bg-secondary);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  z-index: 9999;
+}
+/* Bloco da marca */
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.home-link-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(
+    90deg,
+    var(--color-accent-primary),
+    var(--color-accent-secondary)
+  );
+  white-space: nowrap;
+}
+
+/* Texto da logo */
+.logo-text {
+  display: none;
+}
+
+/* Subtexto */
+.logo-subtext {
+  display: none;
+}
+.logo-image {
+  height: 52px; /* mesmo tamanho visual do botão Animes */
+
+  width: auto;
+
+  display: block;
+
+  object-fit: contain;
+
+  flex-shrink: 0;
+}
+.logo-image {
+  height: 42px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+/* Ações do header */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  justify-content: flex-end;
+  margin-left: 28px;
+}
+
+/* Caixa de busca */
+.search-box {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 320px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+/* Input de busca */
+.search-input {
+  width: 100%;
+  background: transparent;
+  color: var(--color-text-primary);
+  border: none;
+  outline: none;
+  padding: 10px 12px;
+  font-size: 0.92rem;
+}
+/* Botão de busca */
+.search-button {
+  border: none;
+  background: transparent;
+  color: var(--color-text-primary);
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+/* Erro do cabeçalho */
+.header-search-error {
+  font-size: 0.8rem;
+  color: #ff8a8a;
+}
+
+/* Layout principal da home */
+.home-page {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding: 96px 20px 40px;
+}
+
+/* Coluna principal */
+.main-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* Sidebar */
+.sidebar-column {
+  display: none;
+}
+
+/* Bloco hero */
+.hero-box {
+  background: linear-gradient(
+    135deg,
+    rgba(124, 58, 237, 0.10),
+    rgba(34, 211, 238, 0.06)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+/* Título principal */
+.home-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+/* Subtítulo */
+.home-subtitle {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+/* Área dos botões */
+.media-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+/* Botão de troca */
+.media-switch-button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--color-card);
+  color: var(--color-text-primary);
+  padding: 10px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+/* Hover do botão */
+.media-switch-button:hover {
+  transform: translateY(-1px);
+}
+
+/* Botão ativo */
+.media-switch-button.active {
+  background: linear-gradient(
+    90deg,
+    var(--color-accent-primary),
+    var(--color-accent-secondary)
+  );
+  border-color: transparent;
+  color: white;
+}
+
+/* Badge do switch */
+.switch-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.switch-sub-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+}
+
+.media-switch-button-soon.active .switch-sub-label {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Seção padrão */
+.content-section {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  min-width: 0;
+}
+
+/* Cabeçalho da seção */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* Cabeçalho da busca */
+.search-results-header {
+  align-items: flex-start;
+}
+
+/* Subtítulo da seção */
+.section-subtitle {
+  margin-top: 6px;
+  color: var(--color-text-secondary);
+  font-size: 0.92rem;
+}
+
+/* Título da seção */
+.section-title {
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+/* Botão da seção */
+.section-action-button {
+  border: none;
+  background: linear-gradient(
+    90deg,
+    var(--color-accent-primary),
+    var(--color-accent-secondary)
+  );
+  color: white;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Mensagem padrão */
+.status-message {
+  color: var(--color-text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 16px;
+  border-radius: 12px;
+}
+
+/* Mensagem de erro */
+.error-message {
+  color: #ff8a8a;
+}
+
+/* Mais vistos em linha horizontal */
+.featured-grid {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 6px;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: contain;
+}
+
+/* Scrollbar discreta */
+.featured-grid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.featured-grid::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+}
+
+/* Cada card da linha horizontal */
+.featured-grid .media-card {
+  min-width: 150px;
+  max-width: 150px;
+  flex-shrink: 0;
+}
+
+/* Grid recentes */
+.recent-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+/* Grid de busca */
+.search-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+/* Caixa de metadados da busca */
+.search-meta-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+/* Texto dos metadados da busca */
+.search-meta-text {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+/* Card principal */
+.media-card {
+  background: var(--color-card);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+/* Hover do card */
+.media-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+}
+
+/* Card desabilitado */
+.media-card-disabled {
+  cursor: default;
+}
+
+/* Hover do card desabilitado */
+.media-card-disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Área da capa */
+.media-cover-wrapper {
+  position: relative;
+  background: var(--color-bg-secondary);
+  width: 100%;
+  aspect-ratio: 3 / 4.3;
+  overflow: hidden;
+}
+
+/* Capa */
+.media-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Overlay do frame de episódio */
+.episode-frame-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0),
+    rgba(0, 0, 0, 0.82)
+  );
+}
+
+/* Chip do frame */
+.episode-frame-chip {
+  background: rgba(124, 58, 237, 0.92);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* Número do frame */
+.episode-frame-number {
+  background: rgba(34, 211, 238, 0.92);
+  color: #05111a;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+/* Card compacto padrão */
+.media-card-compact .media-cover-wrapper {
+  aspect-ratio: 3 / 4.3;
+}
+
+/* Card de episódio - força visual wide */
+.media-card.media-card-episode .media-cover-wrapper,
+.media-card.media-card-episode.media-card-compact .media-cover-wrapper {
+  aspect-ratio: 16 / 9 !important;
+  width: 100%;
+  min-height: auto;
+  border-radius: 16px 16px 0 0;
+}
+
+/* Card de episódio no geral */
+.media-card.media-card-episode {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Conteúdo do card */
+.media-card-content {
+  padding: 12px;
+}
+
+/* Conteúdo do card de episódio */
+.media-card.media-card-episode .media-card-content {
+  padding: 10px 12px 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 14, 35, 0.96),
+    rgba(9, 18, 46, 0.98)
+  );
+}
+
+/* Wrapper do título */
+.media-title-wrapper {
+  position: relative;
+}
+
+/* Título do card */
+.media-title {
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--color-text-primary);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Título do card de episódio */
+.media-card.media-card-episode .media-title {
+  font-size: 0.95rem;
+}
+
+/* Tooltip customizado */
+.media-title-tooltip {
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.95);
+  color: white;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  white-space: normal;
+  max-width: 220px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 20;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Seta do tooltip */
+.media-title-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color:
+    rgba(15, 23, 42, 0.95)
+    transparent
+    transparent
+    transparent;
+}
+
+/* Mostrar tooltip */
+.media-title-wrapper:hover .media-title-tooltip {
+  opacity: 1;
+}
+
+/* Texto auxiliar */
+.media-helper-text {
+  display: none;
+}
+
+/* Lista de episódios embutida */
+.episode-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Linha do episódio */
+.episode-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px 10px;
+  border-radius: 12px;
+  min-height: 40px;
+}
+
+/* Botão do episódio */
+.episode-inline-link {
+  border: none;
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--color-accent-secondary);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-width: 64px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+/* Hover do botão do episódio */
+.episode-inline-link:hover {
+  background: rgba(34, 211, 238, 0.18);
+  transform: translateY(-1px);
+}
+
+/* Badge inline do episódio mais novo */
+.episode-inline-badge {
+  background: linear-gradient(
+    90deg,
+    #16a34a,
+    #22c55e
+  );
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Caixa em breve */
+.soon-box {
+  background: var(--color-card);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+/* Título em breve */
+.soon-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+/* Texto em breve */
+.soon-text {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+/* Caixa lateral */
+.sidebar-box {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Título da sidebar */
+.sidebar-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+/* Lista lateral */
+.sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Item lateral */
+.sidebar-item {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 10px;
+  align-items: center;
+  background: var(--color-card);
+  border-radius: 12px;
+  padding: 8px;
+  cursor: default;
+}
+
+/* Thumb lateral */
+.sidebar-thumb {
+  width: 64px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Conteúdo lateral */
+.sidebar-item-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Título lateral */
+.sidebar-item-title {
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+
+/* Meta lateral */
+.sidebar-item-meta {
+  font-size: 0.76rem;
+  color: var(--color-text-secondary);
+}
+
+/* Placeholder futuro */
+.future-placeholder-box {
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px;
+  background: linear-gradient(
+    135deg,
+    rgba(124, 58, 237, 0.10),
+    rgba(34, 211, 238, 0.06)
+  );
+  border: 1px dashed rgba(255, 255, 255, 0.10);
+  border-radius: 16px;
+}
+
+/* Texto do placeholder futuro */
+.future-placeholder-text {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  font-size: 0.92rem;
+}
+
+/* Página de detalhes do anime */
+.anime-details-page {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+/* Área principal da página do anime */
+.anime-details-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Botão de voltar */
+.back-button {
+  width: fit-content;
+  border: none;
+  background: linear-gradient(
+    90deg,
+    var(--color-accent-primary),
+    var(--color-accent-secondary)
+  );
+  color: white;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Card hero do anime */
+.anime-hero-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Coluna da capa */
+.anime-cover-column {
+  width: 100%;
+}
+
+/* Capa do anime */
+.anime-details-cover {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 16px;
+  display: block;
+  object-fit: cover;
+  background: var(--color-card);
+}
+
+/* Coluna de informações */
+.anime-info-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Título principal do anime */
+.anime-details-title {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* Título alternativo */
+.anime-details-alt-title {
+  color: var(--color-text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+/* Grid de metadados */
+.anime-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* Item de metadado */
+.anime-meta-item {
+  background: var(--color-card);
+  border-radius: 14px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Label do metadado */
+.anime-meta-label {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+
+/* Valor do metadado */
+.anime-meta-value {
+  display: block;
+  color: var(--color-text-primary);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* Lista de gêneros */
+.anime-genres-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Chip de gênero */
+.anime-genre-chip {
+  background: rgba(124, 58, 237, 0.14);
+  color: #d9cbff;
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* Caixa da sinopse */
+.anime-synopsis-box {
+  background: var(--color-card);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* ========================= */
+/* HERO VISUAL DA DETAIL PAGE */
+/* ========================= */
+
+.anime-hero-visual {
+  width: 100%;
+  position: sticky;
+  top: 70px;
+  z-index: 1;
+}
+
+.anime-hero-backdrop {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-card);
+  border-radius: 20px;
+  min-height: 360px;
+}
+
+.anime-hero-backdrop-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: top center; /* 👈 ESSA LINHA resolve o corte */
+}
+
+.anime-hero-backdrop-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 8, 18, 0.10) 0%,
+      rgba(5, 8, 18, 0.18) 20%,
+      rgba(5, 8, 18, 0.38) 42%,
+      rgba(5, 8, 18, 0.70) 68%,
+      rgba(5, 8, 18, 0.94) 100%
+    );
+}
+
+.anime-hero-backdrop-content {
+  position: relative;
+  z-index: 2;
+}
+
+.anime-hero-poster-box {
+  flex-shrink: 0;
+}
+
+.anime-hero-primary-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+  justify-content: flex-start;
+}
+
+.anime-hero-primary-chip {
+  text-shadow:
+  0 1px 3px rgba(0, 0, 0, 0.6),
+  0 0 1px rgba(0, 0, 0, 0.8);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(17, 24, 39, 0.28) 100%
+    );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.anime-info-column-details {
+  width: 100%;
+}
+
+/* Desktop mantém o visual atual mais tradicional */
+@media (min-width: 1024px) {
+  .anime-hero-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .anime-hero-backdrop {
+    min-height: 360px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .anime-hero-backdrop-image {
+    display: none;
+  }
+
+  .anime-hero-backdrop-overlay {
+    display: none;
+  }
+
+  .anime-hero-backdrop-content {
+    position: relative;
+    z-index: 2;
+    min-height: 360px;
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .anime-hero-poster-box {
+    display: block;
+  }
+
+  .anime-hero-poster-box .anime-details-cover {
+    width: 100%;
+    max-width: 280px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, 0.30),
+      0 0 0 1px rgba(0, 0, 0, 0.18);
+  }
+
+  .anime-hero-backdrop-content .anime-info-column {
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .anime-hero-backdrop-content .anime-details-title {
+    font-size: 2.4rem;
+  }
+
+  .anime-info-column-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+/* Mobile estilo Crunchyroll */
+@media (max-width: 767px) {
+    .anime-details-page {
+    padding: 70px 0 28px;
+  }
+  .anime-details-main {
+    gap: 14px;
+  }
+
+  .back-button {
+    margin-left: 12px;
+  }
+
+   .anime-hero-card {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+.anime-hero-backdrop {
+  border-radius: 0 0 28px 28px;
+
+  /* altura igual ao layout antigo */
+  min-height: 72vh;
+}
+
+  .anime-hero-backdrop-image {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+
+  .anime-hero-backdrop-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(5, 8, 18, 0.10) 0%,
+        rgba(5, 8, 18, 0.22) 24%,
+        rgba(5, 8, 18, 0.48) 48%,
+        rgba(5, 8, 18, 0.78) 70%,
+        rgba(5, 8, 18, 0.98) 100%
+      );
+  }
+  .anime-hero-backdrop-content {
+  min-height: 72vh;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: flex-end;
+  align-items: center;
+
+  padding: 0 18px 26px;
+  text-align: center;
+}
+  .anime-hero-poster-box {
+    display: none;
+  }
+
+      .anime-hero-backdrop-content .anime-info-column {
+    gap: 10px;
+    max-width: 94%;
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+      .anime-hero-backdrop-content .anime-details-title {
+    font-size: 1.58rem;
+    line-height: 1.04;
+    color: #ffffff;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-shadow:
+      0 10px 28px rgba(0, 0, 0, 0.58),
+      0 2px 8px rgba(0, 0, 0, 0.22);
+    max-width: 100%;
+    margin: 0 0 2px;
+  }
+
+       .anime-hero-backdrop-content .anime-details-alt-title {
+    font-size: 0.92rem;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.82);
+    margin: 2px 0 0;
+  }
+
+    .anime-hero-backdrop-content .anime-genres-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    justify-content: center;
+  }
+
+  .anime-hero-backdrop-content .anime-genre-chip {
+    text-shadow:
+  0 1px 3px rgba(0, 0, 0, 0.6),
+  0 0 1px rgba(0, 0, 0, 0.8);
+    display: none;
+    padding: 7px 10px;
+    font-size: 0.74rem;
+    background: rgba(17, 24, 39, 0.22);
+    color: #f4f6ff;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+    backdrop-filter: blur(10px);
+  }
+
+  .anime-hero-backdrop-content .anime-genre-chip:nth-child(-n + 3) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+    .anime-info-column-details {
+    padding: 0 12px;
+    gap: 12px;
+    margin-top: -34px;
+    position: relative;
+    z-index: 2;
+  }
+  .anime-meta-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+   .anime-meta-item {
+    border-radius: 16px;
+    padding: 14px 12px;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .anime-meta-label {
+    font-size: 0.76rem;
+  }
+
+  .anime-meta-value {
+    font-size: 0.9rem;
+  }
+
+   .anime-synopsis-box {
+  border-radius: 20px;
+  padding: 26px 16px 18px;
+
+  /* gradiente mais forte no topo */
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 8, 18, 0.65) 0%,
+      rgba(5, 8, 18, 0.55) 10%,
+      rgba(255, 255, 255, 0.02) 35%,
+      rgba(255, 255, 255, 0.04) 100%
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.04);
+
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.18);
+
+  overflow: hidden;
+  position: relative;
+}
+.anime-synopsis-box::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 48px;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 8, 18, 0.00),
+      rgba(5, 8, 18, 0.85)
+    );
+}
+
+   .anime-synopsis-text {
+    font-size: 0.96rem;
+    line-height: 1.78;
+    color: rgba(255, 255, 255, 0.84);
+    text-align: center;
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .anime-episodes-section {
+    margin: -8px 12px 0;
+    padding: 16px 14px;
+    border-radius: 18px;
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* Título de seção do anime */
+.anime-section-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+/* Texto da sinopse */
+.anime-synopsis-text {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.anime-synopsis-text.collapsed {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.anime-synopsis-text.expanded {
+  display: block;
+}
+
+.anime-synopsis-toggle {
+  border: none;
+  background: rgba(34, 211, 238, 0.08);
+  color: var(--color-accent-secondary);
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  margin: 14px auto 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.14);
+}
+
+/* Seção de episódios */
+.anime-episodes-section {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Lista de episódios */
+.episodes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Card de episódio */
+.episode-item-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: var(--color-card);
+  border-radius: 16px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Lado esquerdo do episódio */
+.episode-item-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Badge do número do episódio */
+.episode-number-badge {
+  min-width: 64px;
+  text-align: center;
+  background: linear-gradient(
+    90deg,
+    var(--color-accent-primary),
+    var(--color-accent-secondary)
+  );
+  color: white;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+/* Textos do episódio */
+.episode-item-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Título do episódio */
+.episode-item-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+/* Subtítulo do episódio */
+.episode-item-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* Botão de assistir */
+.episode-watch-button {
+  border: none;
+  text-decoration: none;
+  background: rgba(34, 211, 238, 0.10);
+  color: var(--color-accent-secondary);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Hover do botão de assistir */
+.episode-watch-button:hover {
+  background: rgba(34, 211, 238, 0.18);
+  transform: translateY(-1px);
+}
+
+/* Container das temporadas */
+.season-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+/* Botão de temporada */
+.season-button {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--color-card);
+  color: var(--color-text-primary);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Hover do botão de temporada */
+.season-button:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Temporada ativa */
+.season-button.active {
+  background: linear-gradient(
+    90deg,
+    var(--color-accent-primary),
+    var(--color-accent-secondary)
+  );
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Página do player */
+.watch-page {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+/* Layout principal do watch */
+.watch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Coluna principal do player */
+.watch-player-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Cabeçalho acima do player */
+.watch-header-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Nome do anime */
+.watch-anime-name {
+  color: var(--color-text-primary);
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* Título do episódio */
+.watch-episode-title {
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Casca visual do player */
+.watch-player-shell {
+  position: relative;
+  background:
+    radial-gradient(circle at top center, rgba(124, 58, 237, 0.18), transparent 45%),
+    radial-gradient(circle at bottom right, rgba(34, 211, 238, 0.12), transparent 40%),
+    #0b1020;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  min-width: 0;
+}
+
+/* Caixa de loading/erro dentro do player */
+.watch-player-loading {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    rgba(8, 12, 24, 1),
+    rgba(13, 20, 36, 1)
+  );
+}
+
+/* Vídeo do player */
+.watch-player-frame {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: none;
+  outline: none;
+  object-fit: contain;
+}
+
+/* Barra de ações do watch */
+.watch-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Sidebar do watch */
+.watch-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Card com scroll da lista de episódios */
+.watch-episodes-scroll-card {
+  display: none;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  min-width: 0;
+}
+
+/* Área rolável da lista de episódios */
+.watch-episodes-scroll-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+/* Card de recomendações */
+.watch-recommendations-card {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Episódio ativo */
+.watch-episode-item-active {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(34, 211, 238, 0.35);
+}
+
+/* Card superior da sidebar */
+.watch-sidebar-card {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Capa da sidebar */
+.watch-sidebar-cover {
+  width: 100%;
+  border-radius: 14px;
+  display: block;
+  object-fit: cover;
+  background: var(--color-card);
+  margin-bottom: 14px;
+}
+
+/* Título da sidebar */
+.watch-sidebar-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.4;
+  margin-bottom: 8px;
+  color: var(--color-text-primary);
+}
+
+/* Subtítulo da sidebar */
+.watch-sidebar-subtitle {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+/* Lista da lateral */
+.watch-episode-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Item da lateral */
+.watch-episode-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  background: var(--color-card);
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  text-align: left;
+}
+
+/* Hover do item */
+.watch-episode-item:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Badge do item */
+.watch-episode-badge {
+  min-width: 60px;
+  text-align: center;
+  background: linear-gradient(
+    90deg,
+    var(--color-accent-primary),
+    var(--color-accent-secondary)
+  );
+  color: white;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.watch-episode-watch-badge {
+  background: rgba(34, 197, 94, 0.15);
+
+  color: #22c55e;
+
+  border: 1px solid rgba(34, 197, 94, 0.35);
+
+  padding: 8px 12px;
+  border-radius: 10px;
+
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+/* Título do item lateral */
+.watch-episode-item-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .watch-anime-name {
+    font-size: 1.95rem;
+  }
+
+  .watch-episode-title {
+    font-size: 1.05rem;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .watch-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+  }
+
+  .watch-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    position: sticky;
+    top: 96px;
+    align-self: start;
+  }
+
+  .watch-episodes-scroll-card {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .watch-page {
+    padding: 16px 12px 28px;
+  }
+
+  .watch-episodes-scroll-card {
+    display: none;
+  }
+
+  .home-link-button {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+}
+
+  .watch-layout {
+    gap: 18px;
+  }
+
+  .watch-anime-name {
+    font-size: 1.2rem;
+  }
+
+  .watch-episode-title {
+    font-size: 0.95rem;
+  }
+
+  .watch-player-shell {
+    border-radius: 18px;
+  }
+
+  .watch-player-loading {
+    min-height: 240px;
+  }
+
+  .watch-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .watch-sidebar-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .watch-episode-item {
+    padding: 11px 12px;
+  }
+
+  .watch-episode-badge {
+    min-width: 56px;
+    font-size: 0.74rem;
+  }
+
+}
+/* Barra de paginação */
+.pagination-bar {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Grupo dos números */
+.pagination-pages {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Botão principal da paginação */
+.pagination-button {
+  border: none;
+  background: linear-gradient(
+    90deg,
+    var(--color-accent-primary),
+    var(--color-accent-secondary)
+  );
+  color: white;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Estado desabilitado */
+.pagination-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Botões numéricos */
+.pagination-page-button {
+  min-width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--color-card);
+  color: var(--color-text-primary);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Hover do número */
+.pagination-page-button:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Página ativa */
+.pagination-page-button.active {
+  background: linear-gradient(
+    90deg,
+    var(--color-accent-primary),
+    var(--color-accent-secondary)
+  );
+  border-color: transparent;
+  color: white;
+}
+
+/* Breakpoint tablet */
+@media (min-width: 768px) {
+
+  .recent-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .search-results-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .watch-hero-card {
+    padding: 24px;
+  }
+}
+
+/* Breakpoint desktop */
+@media (min-width: 1024px) {
+  .home-page {
+    grid-template-columns: minmax(0, 1fr) 290px;
+    align-items: start;
+  }
+
+  .sidebar-column {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: sticky;
+    top: 88px;
+  }
+
+  .recent-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .search-results-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .media-title {
+    font-size: 0.9rem;
+  }
+
+  .home-title {
+    font-size: 2.8rem;
+  }
+
+    .anime-meta-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .watch-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+  }
+
+  .watch-sidebar-column {
+    position: sticky;
+    top: 88px;
+  }
+}
+
+/* Mobile refinado */
+@media (max-width: 767px) {
+  .header {
+  flex-direction: row;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 10px 12px;
+}
+
+  .brand-block {
+  gap: 0;
+  flex: 0 0 auto;
+}
+
+  .logo-image {
+  height: 38px;
+  width: auto;
+  max-width: 120px;
+  display: block;
+  object-fit: contain;
+}
+  .logo-subtext {
+    font-size: 0.92rem;
+  }
+  
+  .header-actions {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+ .search-box {
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+}
+
+  .home-page {
+  padding: 82px 12px 28px;
+  gap: 18px;
+}
+
+  .main-column {
+    gap: 18px;
+  }
+
+  .content-section {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .hero-box {
+    padding: 18px 14px;
+    border-radius: 18px;
+  }
+
+  .home-title {
+    font-size: 2.15rem;
+    line-height: 1.1;
+  }
+
+  .home-subtitle {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  .section-header {
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .section-action-button {
+    padding: 7px 11px;
+    font-size: 0.76rem;
+  }
+
+  .featured-grid {
+    gap: 12px;
+    margin-right: -14px;
+    padding-right: 14px;
+    padding-bottom: 4px;
+  }
+
+  .featured-grid .media-card {
+    min-width: 126px;
+    max-width: 126px;
+  }
+
+  .recent-grid {
+  display: grid;
+
+  /* 3 colunas no celular */
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 12px;
+
+  /* remove scroll */
+  overflow: visible;
+
+  /* garante alinhamento correto */
+  width: 100%;
+}
+
+  .recent-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .recent-grid .media-card {
+    min-width: 126px;
+    max-width: 126px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+
+  .search-results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .media-card {
+    border-radius: 14px;
+  }
+
+  .media-card-content {
+    padding: 10px;
+  }
+
+  .media-card.media-card-episode,
+  .media-card.media-card-episode.media-card-compact {
+    min-width: calc(100vw - 52px);
+    max-width: calc(100vw - 52px);
+  }
+
+  .media-card.media-card-episode .media-cover-wrapper,
+  .media-card.media-card-episode.media-card-compact .media-cover-wrapper {
+    aspect-ratio: 16 / 9 !important;
+    height: auto;
+    width: 100%;
+  }
+
+  .media-card.media-card-episode .media-title {
+    white-space: normal;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    text-overflow: unset;
+    min-height: 2.5em;
+    font-size: 0.92rem;
+  }
+
+  .media-card.media-card-episode .media-card-content {
+    padding: 9px 10px 10px;
+  }
+
+  .episode-frame-overlay {
+    padding: 10px;
+  }
+
+  .episode-frame-chip {
+    font-size: 0.68rem;
+    padding: 5px 8px;
+  }
+
+  .episode-frame-number {
+    font-size: 0.7rem;
+    padding: 5px 8px;
+  }
+
+  .episode-link-row {
+    padding: 7px 9px;
+    min-height: 38px;
+  }
+
+  .episode-inline-link {
+    min-width: 60px;
+    padding: 7px 10px;
+    font-size: 0.8rem;
+  }
+
+  .episode-inline-badge {
+    font-size: 0.66rem;
+    padding: 4px 7px;
+  }
+
+  .search-meta-box {
+    gap: 8px;
+  }
+
+  .search-meta-text {
+    font-size: 0.82rem;
+    padding: 8px 10px;
+  }
+
+  .episode-item-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .episode-watch-button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .season-selector {
+    justify-content: flex-start;
+  }
+
+  .season-button {
+    flex: 1;
+    text-align: center;
+  }
+
+  .watch-title {
+    font-size: 1.45rem;
+  }
+
+  .watch-meta {
+    gap: 8px;
+  }
+
+  .watch-episode-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .watch-episode-action {
+    width: 100%;
+  }
+
+  .player-empty-state {
+    min-height: 320px;
+  }
+}
+
+/* Loader da home */
+.home-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px;
+}
+
+/* Barra base do loader */
+.anime-loader {
+  position: relative;
+  width: 220px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+/* Barra animada do loader */
+.anime-loader-bar {
+  position: absolute;
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    #7c3aed,
+    #22d3ee
+  );
+  border-radius: 999px;
+  animation: loaderMove 1.2s linear infinite;
+}
+
+/* Glow do loader */
+.anime-loader-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle,
+    rgba(124, 58, 237, 0.5),
+    transparent 70%
+  );
+  filter: blur(6px);
+}
+
+/* Animação do loader */
+@keyframes loaderMove {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+/* ========================= */
+/* PLAYER PRINCIPAL DO WATCH */
+/* ========================= */
+
+.player-shell {
+  position: relative;
+
+  background:
+    radial-gradient(
+      circle at top center,
+      rgba(124, 58, 237, 0.18),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(34, 211, 238, 0.12),
+      transparent 40%
+    ),
+    #0b1020;
+
+  border-radius: 24px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(
+    255,
+    255,
+    255,
+    0.06
+  );
+
+  min-height: 420px;
+
+  box-shadow:
+    0 18px 50px
+      rgba(0, 0, 0, 0.28);
+}
+
+/* Wrapper do player */
+.player-frame-wrapper {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 16 / 9;
+
+  background: linear-gradient(
+    135deg,
+    rgba(8, 12, 24, 1),
+    rgba(13, 20, 36, 1)
+  );
+}
+
+/* Video / iframe */
+.player-frame {
+  width: 100%;
+
+  height: 100%;
+
+  border: none;
+
+  display: block;
+
+  border-radius: 0;
+}
+
+/* ========================= */
+/* BOTÕES DE EPISÓDIO */
+/* ========================= */
+
+.episode-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+  padding: 10px 16px;
+
+  background: linear-gradient(
+    135deg,
+    #1b2a44,
+    #0f1d33
+  );
+
+  border-radius: 12px;
+  border: 1px solid rgba(0, 180, 255, 0.25);
+
+  color: #ffffff;
+  font-size: 14px;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.episode-button:hover {
+  background: linear-gradient(
+    135deg,
+    #243b63,
+    #142745
+  );
+
+  border-color: rgba(0, 200, 255, 0.6);
+
+  transform: translateY(-1px);
+}
+/* Cabeçalho da sidebar */
+.watch-sidebar-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 6px;
+}
+
+/* Título da sidebar */
+.watch-sidebar-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+
+/* Subtítulo */
+.watch-sidebar-subtitle {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+/* Grid das recomendações */
+.watch-recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* Card da capa */
+.recommendation-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  border: none;
+  cursor: pointer;
+  background: var(--color-card);
+  transition: transform 0.2s ease;
+}
+
+/* Hover leve */
+.recommendation-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Imagem */
+.recommendation-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Overlay escuro */
+.recommendation-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  padding: 10px;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75),
+    rgba(0, 0, 0, 0)
+  );
+
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* Mostrar nome no hover */
+.recommendation-card:hover
+  .recommendation-overlay {
+  opacity: 1;
+}
+
+/* Nome do anime */
+.recommendation-title {
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .watch-recommendations-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ========================= */
+/* CARDS DE ATUALIZAÇÕES RECENTES */
+/* ========================= */
+
+.media-card-updated {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  min-width: 0;
+}
+
+.media-cover-wrapper-updated {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3; /* volta ao formato de capa */
+  border-radius: 18px;
+  overflow: hidden;
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.media-card-updated:hover .media-cover-wrapper-updated {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+  border-color: rgba(124, 58, 237, 0.35);
+}
+
+.media-cover-updated {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* selo novo */
+.updated-card-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 10px;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    var(--color-accent-primary),
+    var(--color-accent-secondary)
+  );
+
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+
+/* camada inferior com info */
+.updated-card-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding: 12px 10px 10px;
+
+  background: linear-gradient(
+    to top,
+    rgba(3, 7, 18, 0.95) 0%,
+    rgba(3, 7, 18, 0.75) 45%,
+    rgba(3, 7, 18, 0.08) 100%
+  );
+}
+
+.updated-card-title-wrapper {
+  min-width: 0;
+}
+
+.updated-card-title {
+  margin: 0;
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.3;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.updated-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.updated-card-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 26px;
+  padding: 4px 8px;
+  border-radius: 999px;
+
+  background: rgba(34, 211, 238, 0.14);
+  border: 1px solid rgba(34, 211, 238, 0.22);
+
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.updated-card-chip.secondary {
+  background: rgba(124, 58, 237, 0.14);
+  border-color: rgba(124, 58, 237, 0.22);
+}
+
+/* grid do bloco de atualizações */
+.episodes-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)); /* mais cards e menores */
+  gap: 14px;
+  align-items: start;
+}
+
+/* impede sobra de estilos antigos em card atualizado */
+.episodes-grid .media-card-content {
+  display: none;
+}
+
+/* tablet */
+@media (max-width: 1200px) {
+  .episodes-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .episodes-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* mobile */
+@media (max-width: 767px) {
+  .episodes-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .episodes-grid > :nth-child(n + 10) {
+    display: none;
+  }
+
+  .media-cover-wrapper-updated {
+    aspect-ratio: 3 / 4.5;
+    border-radius: 12px;
+  }
+
+  .updated-card-overlay {
+    padding: 8px 7px 7px;
+    gap: 5px;
+  }
+
+  .updated-card-title {
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+
+  .updated-card-chip {
+    font-size: 0.62rem;
+    padding: 3px 6px;
+  }
+
+  .updated-card-badge {
+    top: 6px;
+    left: 6px;
+    font-size: 0.62rem;
+    padding: 3px 7px;
+  }
+}
+/* ========================================== */
+/* CONTINUE ASSISTINDO — CARD 16:9 */
+/* ========================================== */
+
+.continue-card {
+
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 9 / 16;
+
+  border-radius: 16px;
+
+  overflow: hidden;
+
+  background: #0f172a;
+
+  cursor: pointer;
+
+  transition: transform 0.2s ease;
+
+}
+
+.continue-card:hover {
+
+  transform: scale(1.03);
+
+}
+
+/* imagem */
+
+.continue-card img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+}
+
+/* número do episódio */
+
+.continue-episode-badge {
+
+  position: absolute;
+
+  top: 10px;
+
+  left: 10px;
+
+  padding: 4px 10px;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    #7c3aed,
+    #22d3ee
+  );
+
+  color: white;
+
+}
+
+/* barra de progresso */
+
+.continue-progress {
+
+  position: absolute;
+
+  bottom: 0;
+
+  left: 0;
+
+  height: 4px;
+
+  width: 100%;
+
+  background: rgba(255,255,255,0.15);
+
+}
+
+.continue-progress-bar {
+
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #7c3aed,
+    #22d3ee
+  );
+
+}
+/* ========================================== */
+/* CONTINUE ASSISTINDO — SCROLL HORIZONTAL */
+/* ========================================== */
+
+.continue-scroll {
+
+  display: flex;
+
+  gap: 12px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  padding-bottom: 6px;
+  padding-right: 4px;
+
+  scroll-behavior: smooth;
+
+  scrollbar-width: thin;
+
+  -webkit-overflow-scrolling: touch;
+
+  touch-action: pan-x;
+
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: contain;
+
+}
+
+/* scrollbar chrome */
+.continue-scroll::-webkit-scrollbar {
+
+  height: 6px;
+
+}
+
+.continue-scroll::-webkit-scrollbar-thumb {
+
+  background: rgba(255, 255, 255, 0.25);
+
+  border-radius: 10px;
+
+}
+
+/* cada item do histórico */
+.continue-scroll > div {
+
+  flex: 0 0 auto;
+
+  min-width: 150px;
+  max-width: 150px;
+
+}
+
+/* card do continue assistindo */
+.continue-card {
+
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 9 / 16;
+
+  border-radius: 16px;
+
+  overflow: hidden;
+
+  background: #0f172a;
+
+  cursor: pointer;
+
+  transition: transform 0.2s ease;
+
+}
+
+.continue-card:hover {
+
+  transform: translateY(-2px);
+
+}
+
+/* imagem */
+.continue-card img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+
+}
+
+/* mobile */
+@media (max-width: 768px) {
+
+  .continue-scroll {
+
+    gap: 10px;
+
+    margin-right: -14px;
+    padding-right: 14px;
+
+  }
+
+  .continue-scroll > div {
+
+    min-width: 126px;
+    max-width: 126px;
+
+  }
+
+}
+@media (max-width: 767px) {
+  .media-switcher {
+    gap: 8px;
+  }
+
+  .media-switch-button {
+    min-height: 50px;
+    padding: 8px 6px;
+    border-radius: 18px;
+  }
+
+  .switch-label {
+    font-size: 0.82rem;
+  }
+
+  .switch-sub-label {
+    font-size: 0.58rem;
+  }
+}
+/* ========================================== */
+/* HISTÓRICO DE ASSISTIDOS */
+/* ========================================== */
+
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.history-card {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.history-card-cover-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.history-card:hover .history-card-cover-wrapper {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+  border-color: rgba(124, 58, 237, 0.28);
+}
+
+.history-card-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.history-episode-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--color-accent-primary),
+    var(--color-accent-secondary)
+  );
+  color: white;
+}
+
+.history-card-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  z-index: 2;
+  padding: 12px 10px 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.90) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.history-card-title {
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.3;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.history-card-time {
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.history-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  z-index: 3;
+}
+
+.history-progress-bar {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--color-accent-primary),
+    var(--color-accent-secondary)
+  );
+}
+
+/* tablet */
+@media (max-width: 1023px) {
+  .history-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ========================================== */
+/* MOBILE — HISTÓRICO PADRÃO IGUAL LISTAGEM */
+/* ========================================== */
+
+@media (max-width: 767px) {
+
+  .history-grid {
+    /* Agora igual a página de animes */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .history-card-cover-wrapper {
+    border-radius: 12px;
+  }
+
+  .history-episode-badge {
+    top: 6px;
+    left: 6px;
+    padding: 3px 7px;
+    font-size: 0.62rem;
+  }
+
+  .history-card-overlay {
+    padding: 8px 6px 8px;
+    gap: 3px;
+  }
+
+  .history-card-title {
+    font-size: 0.72rem;
+    line-height: 1.15;
+  }
+
+  .history-card-time {
+    font-size: 0.65rem;
+  }
+
+  .history-progress {
+    height: 3px;
+  }
+
+}
+.watch-episode-item-active {
+  background: rgba(124, 58, 237, 0.12);
+
+  border: 1px solid
+    rgba(124, 58, 237, 0.35);
+
+  box-shadow:
+    inset 0 0 0 1px
+    rgba(124, 58, 237, 0.18);
+}
+
+.watch-episodes-scroll-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.watch-episodes-scroll-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.watch-episodes-scroll-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+}
+
+.watch-episodes-scroll-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+.watch-sound-hint {
+
+  position: absolute;
+
+  bottom: 16px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  background: rgba(0, 0, 0, 0.75);
+
+  color: #ffffff;
+
+  padding: 8px 14px;
+
+  border-radius: 999px;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+  pointer-events: none;
+
+  backdrop-filter: blur(6px);
+
+  animation: fadeInSoundHint 0.25s ease;
+}
+
+@keyframes fadeInSoundHint {
+
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+}
